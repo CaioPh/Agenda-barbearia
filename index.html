@@ -14,20 +14,20 @@
     <main>
         <section>
             <h2>Agendar um horário</h2>
-            <form>
+            <form id="form-agendamento">
                 <label for="nome">Nome:</label>
                 <input type="text" id="nome" placeholder="Nome ou Apelidio">
 
                 <h3>Serviços</h3>
                 <div>
                     <input type="radio" id="corte" name="servico" value="corte">
-                    <label for="corte">Corte</label>
+                    <label for="corte">Corte - R$ 30,00</label>
 
                     <input type="radio" id="barba" name="servico" value="Barba">
-                    <label for="barba">Barba</label>
+                    <label for="barba">Barba - R$ 25,00</label>
 
                     <input type="radio" id="Combo" name="servico" value="Combo">
-                    <label for="Combo">Corte + Barba</label>
+                    <label for="Combo">Corte + Barba - R$ 50,00</label>
                 </div>
 
                 <h4>Data</h4>
@@ -61,12 +61,20 @@
 
                 <button type="submit">Confirmar</button>
                 </form>
+                <p id="mensagem" role="alert"></p>
         </section>
 
+        <section>
+            <h2>Horários agendados</h2>
+            <ul id="lista_agendamentos"></ul>
+        </section>
     </main>
+
     <footer>
         <p>©Barbearia Nobre</p>
     </footer>
+
+    <script src="Js/script.js"></script>
 </body>
 
 </html>
