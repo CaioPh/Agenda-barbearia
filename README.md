@@ -11,9 +11,9 @@ Campo | Tipo | Descrição
 | Campo | Tipo | Descrição |
 | :--- | :--- | :--- |
 | `id` | `String` | Identificador único do agendamento |
-| `cliente` | `String` | Primeiro nome do cliente |
-| `Servico` | `String` | Opções fixas: corte, barba, combo, acabamento *(Obrigatório)* |
+| `nome` | `String` | Primeiro nome do cliente |
+| `servico` | `String` | Opções fixas: corte, barba, combo, acabamento *(Obrigatório)* |
+| `horario` | `String` | Data e hora do atendimento *(Obrigatório)* |
 | `barbeiro` | `String` | Nome do barbeiro responsável por atender |
-| `valor` | `Number` | Valor do corte |
-| `datahora` | `String` | Data e hora do atendimento *(Obrigatório)* |
-| `Estilo` | `String` | Preferências do estilo ou detalhes opcionais |
+| `preco` | `Number` | Valor do corte |
+
