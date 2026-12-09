@@ -1,0 +1,144 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: #F5F0DF;
+    color: #222;
+}
+
+header {
+    background-color: #1e1e1e;
+    color: #FFD43B;
+    text-align: center;
+    padding: 28px;
+    border-bottom: 3px solid #d6aa20;
+}
+
+main {
+    width: 90%;
+    max-width: 750px;
+    margin: 35px auto;
+    flex: 1;
+}
+
+section {
+    background-color: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    border-bottom: 2px solid #d6aa20;
+    padding-bottom: 10px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+form div, section > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
+form h3, form h4, form h5, form h6 {
+    margin-top: 8px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+button {
+    background-color: #222;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #d6aa20;
+    color: #222;
+}
+
+#btn-cancelar {
+    background-color: #777;
+}
+
+button[hidden] {
+    display: none;
+}
+
+#resumo, #mensagem {
+    margin: 15px 0;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#lista-agendamentos {
+    list-style: none;
+}
+
+#lista-agendamentos li {
+    background-color: #f5f2e9;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid #d6aa20;
+    border-radius: 8px;
+}
+
+#lista-agendamentos button {
+    margin: 8px 5px 0 0;
+}
+
+footer {
+    background-color: #1e1e1e;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* Compatibilidade c/celular */
+
+@media (max-width: 600px) {
+    main {
+        width: 95%;
+        margin: 22px auto;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+}
