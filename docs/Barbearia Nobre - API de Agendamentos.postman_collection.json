@@ -1,0 +1,124 @@
+{
+  "info": {
+    "_postman_id": "48f6da29-7933-4c30-bcbd-fc35fcf509d7",
+    "name": "Barbearia Nobre - API de Agendamentos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58165102",
+    "_collection_link": "https://go.postman.co/collection/58165102-48f6da29-7933-4c30-bcbd-fc35fcf509d7?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Listar todos agendamentos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b0f4f7ec997849d0c50a2ef.mockapi.io/nobrebarbearia/agendamentos",
+          "protocol": "https",
+          "host": [
+            "6b0f4f7ec997849d0c50a2ef",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "nobrebarbearia",
+            "agendamentos"
+          ]
+        },
+        "description": "**GET - Listar todos os agendamentos**\n\nConsulta todos os agendamentos cadastrados no recurso da Barbearia Nobre e retorna a lista de registros."
+      },
+      "response": []
+    },
+    {
+      "name": "Criação de um novo agendamento",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://6b0f4f7ec997849d0c50a2ef.mockapi.io/nobrebarbearia/agendamentos",
+          "protocol": "https",
+          "host": [
+            "6b0f4f7ec997849d0c50a2ef",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "nobrebarbearia",
+            "agendamentos"
+          ]
+        },
+        "description": "**POST - Criar agendamento**  \n  \nCadastra um novo agendamento na API"
+      },
+      "response": []
+    },
+    {
+      "name": "Buscar por id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b0f4f7ec997849d0c50a2ef.mockapi.io/nobrebarbearia/agendamentos/1",
+          "protocol": "https",
+          "host": [
+            "6b0f4f7ec997849d0c50a2ef",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "nobrebarbearia",
+            "agendamentos",
+            "1"
+          ]
+        },
+        "description": "**GET - Buscar por id**  \n  \nConsulta um agendamento específico utilizando identificador"
+      },
+      "response": []
+    },
+    {
+      "name": "Substituição completa do agendamento",
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "https://6b0f4f7ec997849d0c50a2ef.mockapi.io/nobrebarbearia/agendamentos/1",
+          "protocol": "https",
+          "host": [
+            "6b0f4f7ec997849d0c50a2ef",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "nobrebarbearia",
+            "agendamentos",
+            "1"
+          ]
+        },
+        "description": "**PUT - Editar agendamento**  \n  \nAtualiza completamente os dados de um agendamento existente, identificado pelo id."
+      },
+      "response": []
+    },
+    {
+      "name": "Remoção do agendamento",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://6b0f4f7ec997849d0c50a2ef.mockapi.io/nobrebarbearia/agendamentos/1",
+          "protocol": "https",
+          "host": [
+            "6b0f4f7ec997849d0c50a2ef",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "nobrebarbearia",
+            "agendamentos",
+            "1"
+          ]
+        },
+        "description": "DELETE - Remover agendamento\n\nExclui permanentemente um agendamento da API utilizando seu id."
+      },
+      "response": []
+    }
+  ]
+}
