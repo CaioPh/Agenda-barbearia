@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> Agenda Barbearia - Gestão de Horários</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
@@ -15,31 +16,32 @@
         <section>
             <h2>Agendar um horário</h2>
             <form id="form-agendamento">
-                <label for="nome">Nome:</label>
-                <input type="text" id="nome" placeholder="Nome ou Apelidio">
+                <div></div>
+                    <label for="nome">Nome:</label>
+                    <input type="text" id="nome" placeholder="Nome ou Apelidio" required>
+                </div>
 
                 <h3>Serviços</h3>
                 <div>
-                    <input type="radio" id="corte" name="servico" value="corte">
-                    <label for="corte">Corte - R$ 30,00</label>
-
-                    <input type="radio" id="barba" name="servico" value="Barba">
-                    <label for="barba">Barba - R$ 25,00</label>
-
-                    <input type="radio" id="Combo" name="servico" value="Combo">
-                    <label for="Combo">Corte + Barba - R$ 50,00</label>
+                    <label for="servico">Categoria Nobre:</label>
+                    <select id="servico" name="servico" required>
+                        <option value="">Selecione um serviço</option>
+                        <option value="corte">Corte - R$ 30,00</option>
+                        <option value="barba">Barba - R$ 25,00</option>
+                        <option value="combo">Corte + Barba - R$ 50,00</option>
+                    </select>
                 </div>
 
                 <h4>Data</h4>
                 <div>
                     <label for="data">Escolha uma data</label>
-                    <input type="date" id="data" name="data" min="2026-01-01" max="2026-12-31">
+                    <input type="date" id="data" name="data" min="2026-01-01" max="2026-12-31" required>
                 </div>
 
                 <h5>Horarios Livres</h5>
                 <div>
-                    <label for="datatime">Escolha um horário</label>
-                    <select name="datatime" id="datatime">
+                    <label for="horario">Escolha um horário</label>
+                    <select name="horario" id="horario" required>
                         <option value="09:00">09:00</option>
                         <option value="10:00">10:00</option>
                         <option value="11:00">11:00</option>
@@ -48,25 +50,47 @@
                         <option value="16:00">16:00</option>
                     </select>
                 </div>
-            
-            <h6>Atendimento</h6>
-            <div>
-                <label for="barbeiros">Escolha um profissional</label>
-                <select name="barbeiros" id="barbeiros">
-                    <option value="Caio">Caio</option>
-                    <option value="Joaquim">Joaquim</option>
-                    <option value="Pedro">Pedro</option>
-                </select>
-            </div>
 
-                <button type="submit">Confirmar</button>
-                </form>
+                <h6>Atendimento</h6>
+                <div>
+                    <label for="barbeiros">Escolha um profissional</label>
+                    <select name="barbeiros" id="barbeiros" required>
+
+                        <option value="Caio">Caio</option>
+                        <option value="Joaquim">Joaquim</option>
+                        <option value="Pedro">Pedro</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="btn-confirmar">Confirmar</button>
+
+                <button type="button" id="btn-cancelar" hidden aria-hidden="">
+                    cancelar edição
+                </button>
+
                 <p id="mensagem" role="alert"></p>
+
+            </form>
         </section>
 
         <section>
             <h2>Horários agendados</h2>
-            <ul id="lista_agendamentos"></ul>
+            <div>
+                <label for="filtro-servico">Filtrar por serviço:</label>
+                <select id="filtro-servico">
+                    <option value="">Todos</option>
+                    <option value="corte">Corte</option>
+                    <option value="barba">Barba</option>
+                    <option value="combo">Corte + Barba</option>
+                </select>
+                <button type="button" id="btn-filtrar">Filtrar</button>
+            </div>
+
+            <p id="resumo"></p>
+
+            <ul id="lista-agendamentos"></ul>
+
+
         </section>
     </main>
 
