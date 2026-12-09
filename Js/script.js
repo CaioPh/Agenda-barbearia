@@ -103,3 +103,44 @@ async function carregarAgendamentos() {
         mensagem.textContent = "Erro ao carregar agendamentos.";
     }
 }
+
+// GET POR ID - Buscar para editar
+
+async function buscarAgendamento(id) {
+
+    try {
+        const resposta = await fetch(API + "/" + id);
+
+        if (!resposta.ok) {
+            throw new Error("Agendamento não encontrado");
+        }
+
+        const agendamento = await resposta.json();
+
+        nome.value = agendamento.nome;
+        servico.value = String(agendamento.servico).toLowerCase();
+        data.value = agendamento.data;
+        horario.value = agendamento.horario;
+        barbeiro.value = agendamento.barbeiro;
+
+        idEdicao = agendamento.id;
+
+        botaoConfirmar.textContent = "Salvar edição";
+        botaoCancelar.hidden = false;
+
+        mensagem.textContent = "Editando agendamento.";
+
+    } catch (erro) {
+        console.error(erro);
+        mensagem.textContent = "Erro ao buscar agendamento.";
+    }
+}
+
+function finalizarEdicao() {
+
+    idEdicao = null;
+    botaoConfirmar.textContent = "Confirmar";
+    botaoCancelar.hidden = true;
+
+}
+
