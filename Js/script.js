@@ -247,3 +247,21 @@ async function excluirAgendamento(id) {
     }
 }
 
+// Cancelar edição
+
+botaoCancelar.addEventListener("click", function() {
+
+    formulario.reset();
+    finalizarEdicao();
+
+    mensagem.textContent = "Edição cancelada.";
+
+});
+
+// Filtrar agendamentos
+
+botaoFiltrar.addEventListener("click", function() {
+    carregarAgendamentos();
+});
+
+carregarAgendamentos();
