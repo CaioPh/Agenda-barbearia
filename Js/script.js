@@ -144,3 +144,106 @@ function finalizarEdicao() {
 
 }
 
+// POST E PUT - Cadastrar ou atualizar 
+
+formulario.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+    mensagem.textContent = "";
+
+    const servicoSelecionado = servico.value;
+
+    if (
+        !nome.value.trim() ||
+        !servicoSelecionado ||
+        !data.value ||
+        !horario.value ||
+        !barbeiro.value
+    ) {
+        mensagem.textContent = "Preencha todos os campos!";
+        return;
+    }
+
+    const preco = preços[servicoSelecionado];
+
+    if (!Number.isFinite(preco)) {
+        mensagem.textContent = "Preço inválido.";
+        return;
+    }
+
+    const agendamento = {
+        nome: nome.value.trim(),
+        servico: servicoSelecionado,
+        data: data.value,
+        horario: horario.value,
+        barbeiro: barbeiro.value,
+        preco: preco
+    };
+
+    const editando = idEdicao !== null;
+
+    try {
+        const resposta = await fetch(
+            editando ? API + "/" + idEdicao : API,
+            {
+                method: editando ? "PUT" : "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(agendamento)
+            }
+        );
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao salvar agendamento");
+        }
+
+        mensagem.textContent = editando
+            ? "Agendamento atualizado com sucesso!"
+            : "Agendamento cadastrado com sucesso!";
+
+        formulario.reset();
+        finalizarEdicao();
+        filtro.value = "";
+
+        await carregarAgendamentos();
+
+    } catch (erro) {
+        console.error(erro);
+        mensagem.textContent = "Erro ao salvar agendamento.";
+    }
+});
+
+
+// DELETE - Excluir agendamento 
+
+async function excluirAgendamento(id) {
+
+    if (!confirm("Deseja realmente excluir este agendamento?")) {
+        return;
+    }
+
+    try {
+        const resposta = await fetch(API + "/" + id, {
+            method: "DELETE"
+        });
+
+        if (!resposta.ok) {
+            throw new Error("Erro ao excluir agendamento");
+        }
+
+        if (idEdicao !== null && String(idEdicao) === String(id)) {
+            formulario.reset();
+            finalizarEdicao();
+        }
+
+        mensagem.textContent = "Agendamento excluído com sucesso!";
+
+        await carregarAgendamentos();
+
+    } catch (erro) {
+        console.error(erro);
+        mensagem.textContent = "Erro ao excluir agendamento.";
+    }
+}
+
